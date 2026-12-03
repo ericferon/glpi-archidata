@@ -25,7 +25,7 @@
  */
  
 class PluginArchidataMenu extends CommonGLPI {
-   static $rightname = 'plugin_archidata';
+   static string $rightname = 'plugin_archidata';
 
    static function getMenuName() {
       return _n('Data structure', 'Data structures', 2, 'archidata');
@@ -36,7 +36,7 @@ class PluginArchidataMenu extends CommonGLPI {
 
       $menu                                           = array();
       $menu['title']                                  = self::getMenuName();
-      $menu['page']                                   = "/".Plugin::getWebDir("archidata", false)."/front/dataelement.php";
+      $menu['page']                                   = "/plugins/archidata/front/dataelement.php";
       $menu['links']['search']                        = PluginArchidataDataelement::getSearchURL(false);
       if (PluginArchidataDataelement::canCreate()) {
          $menu['links']['add']                        = PluginArchidataDataelement::getFormURL(false);

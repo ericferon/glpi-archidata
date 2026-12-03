@@ -30,9 +30,9 @@ if (!defined('GLPI_ROOT')) {
 
 class PluginArchidataDataelement extends CommonTreeDropdown {
 
-   public $dohistory=true;
-   static $rightname = "plugin_archidata";
-   protected $usenotepad         = true;
+   public bool $dohistory=true;
+   static string $rightname = "plugin_archidata";
+   protected bool $usenotepad         = true;
    
    static $types = array('Software', 'Project');
 
@@ -389,14 +389,14 @@ class PluginArchidataDataelement extends CommonTreeDropdown {
                         'used'   => $p['used']);
 
       $out .= Ajax::updateItemOnSelectEvent($field_id,"show_".$p['name'].$rand,
-                                            Plugin::getWebDir('archidata')."/ajax/dropdownTypeArchidata.php",
+                                            "/plugins/archidata/ajax/dropdownTypeArchidata.php",
                                             $params, false);
       $out .= "<span id='show_".$p['name']."$rand'>";
       $out .= "</span>\n";
 
       $params['dataflowtype'] = 0;
       $out .= Ajax::updateItem("show_".$p['name'].$rand,
-                               Plugin::getWebDir('archidata')."/plugins/archidata/ajax/dropdownTypeArchidata.php",
+                               "/plugins/archidata/ajax/dropdownTypeArchidata.php",
                                $params, false);
       if ($p['display']) {
          echo $out;

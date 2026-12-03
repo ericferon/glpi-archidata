@@ -23,12 +23,12 @@
  along with Archidata. If not, see <http://www.gnu.org/licenses/>.
  --------------------------------------------------------------------------
  */
-define('PLUGIN_ARCHIDATA_VERSION', '1.0.16');
+define('PLUGIN_ARCHIDATA_VERSION', '1.0.17');
 
 // Minimal GLPI version, inclusive
-define('PLUGIN_ARCHIDATA_MIN_GLPI', '10.0.0');
+define('PLUGIN_ARCHIDATA_MIN_GLPI', '12.0.0');
 // Maximum GLPI version, exclusive
-define('PLUGIN_ARCHIDATA_MAX_GLPI', '11.0.99');
+define('PLUGIN_ARCHIDATA_MAX_GLPI', '12.0.99');
 
 // Init the hooks of the plugins -Needed
 function plugin_init_archidata() {
@@ -41,7 +41,7 @@ function plugin_init_archidata() {
    $PLUGIN_HOOKS['assign_to_ticket_dropdown']['archidata'] = true;
    $PLUGIN_HOOKS['assign_to_ticket_itemtype']['archidata'] = array('PluginArchidataDataelement_Item');
    
-   $CFG_GLPI['impact_asset_types']['PluginArchidataDataelement'] = Plugin::getWebDir("archidata", false)."/dataelement.png";
+   $CFG_GLPI['impact_asset_types']['PluginArchidataDataelement'] = "/plugins/archidata/dataelement.png";
 
    Plugin::registerClass('PluginArchidataDataelement', array(
          'linkgroup_tech_types'   => true,

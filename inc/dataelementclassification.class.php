@@ -30,8 +30,8 @@ if (!defined('GLPI_ROOT')) {
 
 class PluginArchidataDataelementClassification extends CommonDropdown {
 
-   static $rightname = "plugin_archidata";
-   var $can_be_translated  = true;
+   static string $rightname = "plugin_archidata";
+    var bool $can_be_translated  = true;
    
    static function getTypeName($nb=0) {
 

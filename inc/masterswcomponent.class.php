@@ -30,7 +30,7 @@ if (!defined('GLPI_ROOT')) {
 
 class PluginArchidataMasterSwcomponent extends CommonDropdown {
 
-   var $can_be_translated  = true;
+    var bool $can_be_translated  = true;
    
    static function getTypeName($nb=0) {
 
